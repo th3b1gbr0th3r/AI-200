@@ -34,7 +34,7 @@ Dependencias del cliente: `azure-identity==1.25.2`, `azure-monitor-opentelemetry
 |---|---|---|
 | Suscripción | La del lab | `az account show` |
 | Resource group | `rg-ai200-lp9-kql` (o el de la plataforma) | Se borra entero al final |
-| Región | La de la plataforma; si no, `westeurope` | |
+| Región | `eastus` (la impone la guía de la plataforma de LP9) | |
 | Python / CLI / VS Code | 3.12.3 / 2.92.0 / 1.145.0 (verificado) | OK |
 | Extensiones CLI | `application-insights` y `scheduled-query`: **por instalar** | Paso 2 |
 | Correo | `ALERT_EMAIL` = el usuario de `az account show` | Si es un usuario temporal del lab, **puede no tener buzón**: la alerta se crea igual, el correo quizá no llegue. No es objetivo del lab recibirlo |
@@ -78,7 +78,7 @@ Esperado: `Registered` ×2 y las dos extensiones. Si falta alguna, repite `az ex
 
 ## Paso 3 · Región y grupo en `azdeploy.py`
 ```bash
-sed -i 's/<your-resource-group-name>/rg-ai200-lp9-kql/; s/<your-azure-region>/westeurope/' azdeploy.py
+sed -i 's/<your-resource-group-name>/rg-ai200-lp9-kql/; s/<your-azure-region>/eastus/' azdeploy.py
 grep -nE '^(rg|location) =' azdeploy.py
 ```
 ✅ **Comprobación:** ambos valores sin `<your-…>`. Usa los de la plataforma si los impone.

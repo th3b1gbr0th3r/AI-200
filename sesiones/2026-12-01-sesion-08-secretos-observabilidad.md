@@ -34,7 +34,7 @@ Numeración de la plataforma confirmada por el planning: LP9 = labs 23-24, así 
 
 ### B. LP9 · Observabilidad (la clase de hoy)
 - [ ] **B1. Teoría** → [índice](../docs/modulos/09-observabilidad.md) · [M1 OpenTelemetry](../docs/modulos/09-1-opentelemetry.md) · [M2 KQL, logs y alertas](../docs/modulos/09-2-kql-logs-alertas.md) (incluye una chuleta de KQL para SysOps: shell/PromQL → KQL). 18:20-19:20.
-- [ ] **B2. Lab 23 · `[AI-200-LP09M01]` Instrument an app with OpenTelemetry** · [README](../labs/lp9-01-opentelemetry/README.md). 19:20-19:50 (30 min en el planning; la previsión real es de 40-50 min).
+- [x] **B2. Lab 23 · `[AI-200-LP09M01]` Instrument an app with OpenTelemetry** · [README](../labs/lp9-01-opentelemetry/README.md). 19:20-19:50 (30 min en el planning; la previsión real es de 40-50 min).
   - Paso 5: comprobar con `curl` que el proxy deja salir hacia la ingesta de Application Insights. Si no, la telemetría no llega **y no da error**.
 - [ ] **B3. Lab 24 · `[AI-200-LP09M02]` Query logs with KQL** · [README](../labs/lp9-02-kql-logs/README.md). 20:10-21:50.
   - La regla de alerta tiene coste mensual: borrar el RG nada más acabar.
