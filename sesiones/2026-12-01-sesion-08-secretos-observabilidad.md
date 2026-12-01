@@ -11,8 +11,8 @@ Clase de 18:00 a 22:00 (≈ 3 h 40 min útiles). Orden: teoría LP8 → labs LP8
 
 ## Material
 - Presentación LP8: [`AI-200T00A-08`](../docs/AI-200T00A-08_Manage%20application%20secrets%20and%20configuration%20for%20AI%20solutions.pdf) (25 págs., 2 módulos).
-- Presentación LP9: **falta** (`AI-200T00A-09_…` está en el Drive y no se ha podido descargar: la extensión de Chrome no estaba conectada). Las notas de LP9 salen de Microsoft Learn y llevan un aviso para contrastarlas con el PDF.
-- Knowledge checks LP8 y LP9: **faltan** (descargarlos del Drive a `docs/`).
+- Presentación LP9: [`AI-200T00A-09`](../docs/AI-200T00A-09_Observe%20and%20troubleshoot%20apps%20on%20Azure.pdf) (29 págs., 2 módulos, 2 ejercicios, los mismos labs). Bajada del Drive el 01/12 con `curl` (la carpeta se lee con el enlace; la extensión de Chrome no conectaba). Las notas de LP9 ya están contrastadas con ella.
+- Knowledge checks: [LP8](../docs/LP8%20-%20Knowledge%20check.pdf), **contestado antes de clase** (1-A, 2-B, 3-C, 4-A), y [LP9](../docs/LP9%20-%20Knowledge%20check.pdf), **que se contesta al final de la clase** (no mirar antes la chuleta de KQL ni la tabla de spans de las notas).
 
 ## Plan en casillas
 

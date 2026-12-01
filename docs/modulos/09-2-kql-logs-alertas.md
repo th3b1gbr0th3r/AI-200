@@ -2,7 +2,7 @@
 
 Volver al [índice de LP9](09-observabilidad.md). Lab: [LP9-02 · KQL y alertas](../../labs/lp9-02-kql-logs/README.md).
 
-> **Preparado el 01/12/2026 sin el PDF del instructor**: contrastar con `AI-200T00A-09_…`. Estructura según Microsoft Learn, módulo *Analyze app telemetry with logs and metrics* (https://learn.microsoft.com/en-us/training/modules/analyze-telemetry-logs-metrics/).
+> Contrastado el 01/12/2026 con [`AI-200T00A-09`](../AI-200T00A-09_Observe%20and%20troubleshoot%20apps%20on%20Azure.pdf) (módulo 2, diapositivas 16–29). Estructura según Microsoft Learn, módulo *Analyze app telemetry with logs and metrics* (https://learn.microsoft.com/en-us/training/modules/analyze-telemetry-logs-metrics/).
 
 ## Objetivos del módulo (Learn)
 - Escribir consultas **KQL** sobre los logs de Application Insights.
@@ -11,7 +11,7 @@ Volver al [índice de LP9](09-observabilidad.md). Lab: [LP9-02 · KQL y alertas]
 - Crear **Workbooks** interactivos y con parámetros.
 - Configurar **reglas de alerta** para fallos, degradación y anomalías.
 
-Unidades de Learn: Write basic KQL queries · Explore logs for errors and performance · Build dashboards · Create workbooks · Set alerts · Exercise · Assessment.
+Temas de la presentación (en este orden): Write basic KQL queries (2 diapositivas) · Explore logs for errors and performance (2) · Build dashboards for app telemetry · Set alerts for app failures and anomalies (2) · Exercise (30 min) · Knowledge check · Summary. Workbooks aparecen en objetivos, introducción y resumen, pero **no tienen diapositiva propia**.
 
 ## Dónde viven los datos
 Application Insights (workspace-based) → **Log Analytics workspace** → tablas. Logs (KQL) se abre desde el propio recurso; en el modo KQL del editor. Las tablas que usa el lab:
@@ -23,6 +23,16 @@ Application Insights (workspace-based) → **Log Analytics workspace** → tabla
 | `exceptions` | Excepciones | `type`, `outerMessage`, `operation_Id` |
 | `traces` | Logs de texto | `message`, `severityLevel` |
 | `customMetrics` | Métricas | `name`, `value` |
+
+## Puntos clave añadidos por la presentación
+- **Muestreo y exactitud**: con muestreo activo, los totales exactos salen de `sum(itemCount)`, no de `count()` (ejemplo del instructor: `exceptions | summarize exceptionCount = sum(itemCount) by bin(timestamp, 1h), type | render timechart`).
+- `take` devuelve N filas arbitrarias; `top` N ordenadas por columna. `has` usa indexación por término (rápido); `contains` busca subcadena (lento). `render` se conserva al fijar la consulta en un dashboard.
+- **Códigos de resultado en `dependencies`**: 429 = limitación de tasa (ajustar rendimiento o reintentos); 500 = fallo del lado servidor de la dependencia; timeout sin código = red o servicio saturado. Agrupar fallos por destino, código y servicio localiza el cuello de botella.
+- **Dashboards**: tiles de varios recursos, actualización automática, pueden abarcar varias suscripciones y grupos de recursos. Se fijan gráficos desde el panel Metrics (tiempo de respuesta del servidor, solicitudes con error, fallos de dependencias, tasa de solicitudes); el agregado importa: avg = típico, sum = total, max = peor caso.
+- **Dashboards frente a workbooks** (resumen del instructor): dashboards para salud de un vistazo, workbooks para investigación interactiva durante incidentes.
+- **Alertas**: ámbito y condición, grupo de acciones y severidad 0–4. Tipos: de métrica (evalúa métricas a intervalos) y de búsqueda de logs (KQL, lógica compleja). Ejemplo del instructor: `requests | where success == false | summarize failedCount = count() by cloud_RoleName | where failedCount > 10`.
+- **Grupos de acciones**: reutilizables, hasta **5 por regla**. Notificaciones: correo, SMS, push de la app móvil de Azure, voz. Acciones: Azure Function, Logic App, webhook, runbook de Automation, Event Hub.
+- **Smart detection**: aprendizaje automático sin umbrales manuales; anomalías de fallos (tasa actual frente a línea base histórica) y de rendimiento (degradación gradual). Mejor junto a reglas manuales; el resumen recomienda reglas de búsqueda de logs para umbrales de SLA conocidos y smart detection para lo inesperado.
 
 ## Chuleta KQL para un perfil SysOps
 KQL es un **pipeline** de operadores con `|`: igual que `cat | grep | awk | sort | uniq -c | head`, pero tipado y sobre tablas. Cada línea transforma la tabla de la anterior.
@@ -99,7 +109,7 @@ Latencia por dependencia (DB, API, modelo).
 | Analogía | Dashboard fijo de Grafana | Grafana con variables (`$service`) + notas |
 | Uso | Pantalla de operaciones | Investigación guiada / post-mortem |
 
-(El lab oficial **no** construye dashboards ni workbooks; son teoría de Learn: contrastar con el PDF si hay demo.)
+(El lab oficial **no** construye dashboards ni workbooks; la presentación tampoco trae demo ni diapositiva de workbooks: son teoría.)
 
 ## Alertas: action group + regla
 | Pieza | Qué hace | Analogía |
@@ -110,7 +120,7 @@ Latencia por dependencia (DB, API, modelo).
 
 Lab: `pipeline-alerts-ag` (email) y `high-failure-rate-alert`: consulta `requests | where success == false`, cuenta > 10, cada 5 min con ventana 5 min, severidad 1. Comandos: `az monitor action-group create` y `az monitor scheduled-query create` (extensión `scheduled-query`).
 
-Otros tipos de alerta (contrastar con el PDF): de métricas (umbral sobre una métrica) y de detección de anomalías (smart detection, dinámicos).
+Otros tipos de alerta (confirmados en el PDF): de métricas (umbral sobre una métrica) y detección de anomalías (smart detection, ver arriba).
 
 ## Errores comunes
 | Síntoma | Causa |
@@ -123,7 +133,7 @@ Otros tipos de alerta (contrastar con el PDF): de métricas (umbral sobre una m�
 | La alerta no se dispara | Umbral > 10 en la ventana de 5 min: con 3 ejecuciones del generador hay ~12 fallos, pero según cuándo caigan en la ventana puede no superar el umbral (el correo es opcional para el lab) |
 
 ## Preguntas de repaso
-Índice: preguntas 5 y 6. Extra:
+Índice: preguntas 5 y 6, y el [knowledge check del módulo 2](09-observabilidad.md#knowledge-check-de-lp9-del-instructor-a-contestar-al-final-de-la-clase) (respuestas: tras la clase). Extra:
 1. ¿Cómo uno `exceptions` con `requests`? Por `operation_Id`.
-2. ¿Por qué p95/p99 junto a la media? Para ver la latencia de cola.
+2. ¿Por qué p95/p99 junto a la media? Respuesta: tras la clase (enlaza con el knowledge check).
 3. ¿Qué diferencia hay entre `summarize count()` y `count`? `summarize` con `by` agrupa; el operador `count` devuelve una sola fila con el total.
