@@ -15,6 +15,9 @@ labs/lp2-02-aca-manage/.env.ps1
 # Excepción: LP5 guarda en PGPASSWORD un token de acceso de Entra
 labs/lp5-*/.env
 labs/lp5-*/.env.ps1
+# Excepción: LP9 guarda la cadena de conexión de Application Insights y ALERT_EMAIL (correo del alumno)
+labs/lp9-*/.env
+labs/lp9-*/.env.ps1
 *.pem
 *.key
 .claude/settings.local.json
