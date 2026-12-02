@@ -2,6 +2,35 @@
 
 Un aprendizaje por día, recogido con la skill `/aprender`. Más reciente arriba.
 
+## 2026-12-01 · RBAC en Azure: el rol no es la asignación, y ver logs no es lo mismo que enviarlos
+- **Aprendizaje:** un **rol** es solo una lista de permisos, sin dueño (*Monitoring Metrics Publisher* existe en toda la suscripción, lo use alguien o no). Lo que da acceso es la **asignación** = **principal** (el *object ID* de Entra ID: usuario, grupo, service principal o managed identity) + **rol** + **ámbito** (suscripción, RG o un recurso). La opción 2 de `azdeploy.py` en el lab 24 no crea un rol: crea una asignación de *Monitoring Metrics Publisher* a tu usuario sobre un único Application Insights. Además, los permisos van en dos planos: `actions` (**control**: gestionar el recurso, y también consultar sus logs) y `dataActions` (**datos**: meter o sacar lo que contiene). El usuario del lab ve los logs gracias a **Contributor** (`actions: *`), pero Contributor **no tiene ningún `dataAction`**, así que no puede **enviar** telemetría: para eso hace falta `Microsoft.Insights/Telemetry/Write`, que solo da *Monitoring Metrics Publisher*. Es el mismo patrón que LP8 (*Key Vault Contributor* gestiona el vault pero no lee secretos; *Secrets User* sí).
+- **Analogía K8s:** rol = `ClusterRole`/`Role` (no nombra a nadie); asignación = `RoleBinding` (quién + qué rol + en qué namespace); object ID = el UID del `ServiceAccount`. Lo de los planos se parece a tener permisos sobre un `Deployment` (control) sin poder hacer `exec` en sus pods (datos).
+- **Comando / código:**
+  ```bash
+  # El rol: solo permisos, sin ningún usuario
+  az role definition list --name "Monitoring Metrics Publisher" \
+    --query "[0].{actions:permissions[0].actions, dataActions:permissions[0].dataActions}" -o json
+  #   dataActions: Microsoft.Insights/Metrics/Write, Microsoft.Insights/Telemetry/Write
+
+  # La asignación: principal + rol + ámbito (lo que crea azdeploy.py, opción 2)
+  az role assignment create --role "Monitoring Metrics Publisher" \
+    --assignee "$(az ad signed-in-user show --query id -o tsv)" \
+    --scope "$APPINSIGHTS_RESOURCE_ID"
+
+  # Todos los roles de un principal y dónde aplican
+  az role assignment list --assignee "$(az ad signed-in-user show --query id -o tsv)" \
+    --all --include-inherited --query "[].{role:roleDefinitionName, scope:scope}" -o table
+  #   Contributor                    /subscriptions/<sub-id>                       <- ver los logs
+  #   Monitoring Metrics Publisher   .../components/appi-exercise-<hash>           <- enviar telemetría
+  ```
+- **Error típico:** «tengo Contributor y la app no puede escribir telemetría (o leer un secreto, o un blob)» → Contributor solo cubre el plano de control, sin `dataActions` → asignar el rol de datos (*Monitoring Metrics Publisher*, *Key Vault Secrets User*, *Storage Blob Data Reader*…) al principal correcto y con el ámbito mínimo; puede tardar unos minutos en propagarse. Otra variante: borrar un usuario y recrearlo con el mismo correo → **otro object ID** → no hereda las asignaciones (en el portal salen como *Identity not found*).
+- **Repaso:** una app usa `DefaultAzureCredential` con una managed identity que tiene **Contributor** en el resource group. La telemetría no llega a Application Insights con autenticación de Entra. ¿Qué falta?
+  - A) Nada: Contributor incluye todos los permisos del grupo.
+  - B) Una asignación de *Monitoring Metrics Publisher* a esa identidad sobre el Application Insights: Contributor no tiene `dataActions`. ✅
+  - C) Crear un rol personalizado llamado *Monitoring Metrics Publisher*.
+  - D) Copiar la `InstrumentationKey` en el código.
+- **Más del día:** [lab 23 (OpenTelemetry)](../labs/lp9-01-opentelemetry/README.md): las trazas encontraron el cuello de botella (`enrich` 16 veces más lento). [Lab 24 (KQL)](../labs/lp9-02-kql-logs/README.md): «la app funciona pero no llega telemetría» = la terminal tenía el `.env` del lab anterior (terminal nueva por lab). Sesión: [2026-12-01](../sesiones/2026-12-01-sesion-08-secretos-observabilidad.md).
+
 ## 2026-11-11 · Documentar un lab: si no se puede repetir leyendo un solo fichero, no sirve
 - **Aprendizaje:** un lab documentado tiene que poder repetirse de principio a fin leyendo **un único fichero**. Cada paso lleva, en este orden: **por qué** se hace → **comando** → **salida real** → **qué mirar** en ella → **✅ comprobación** (comando, resultado esperado y qué hacer si no coincide). Las incidencias se cuentan en el paso donde ocurrieron. Guardar las salidas en un fichero aparte (`salidas.md`), sin su comando ni su porqué, deja un resumen que nadie puede seguir. Se rehicieron así los 13 labs; modelo: [`labs/lp5-02-pg-vector-search/README.md`](../labs/lp5-02-pg-vector-search/README.md). La sesión del día es el hilo conductor: orden de la clase y enlaces a cada paso.
 - **Analogía K8s:** es la diferencia entre un *runbook* y un volcado de `kubectl get events`. Los eventos dicen qué pasó; el runbook dice qué hacer, por qué y cómo saber que ha funcionado. Un lab bien documentado es un runbook.

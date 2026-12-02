@@ -1,4 +1,4 @@
-# Credenciales locales (solo para Claude, nunca al repo)
+# Credenciales locales (solo local, nunca al repo)
 github.mb
 *.mb
 # .env: solo se versionan los de labs/ (para tener el lab completo; cuentas
@@ -15,9 +15,13 @@ labs/lp2-02-aca-manage/.env.ps1
 # Excepción: LP5 guarda en PGPASSWORD un token de acceso de Entra
 labs/lp5-*/.env
 labs/lp5-*/.env.ps1
+# Excepción: LP9 guarda la cadena de conexión de Application Insights y ALERT_EMAIL (correo del alumno)
+labs/lp9-*/.env
+labs/lp9-*/.env.ps1
 *.pem
 *.key
 .claude/settings.local.json
+.agents/settings.local.json
 
 
 # Zips descargados del curso (duplican los PDF/docx sueltos); los de labs/ sí se versionan

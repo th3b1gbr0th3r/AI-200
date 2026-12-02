@@ -44,7 +44,9 @@ Las clases son **dos días por semana (martes y jueves)**, por Zoom, de 18:00 a 
 | 4+ | mar 03/11 y siguientes | LP3 AKS y el resto de learning paths | Estimada |
 | 5-6 | 03/11 a 10/11 | LP3 AKS, LP4 Cosmos DB y LP5 PostgreSQL | Hechas — `sesiones/2026-11-0*`, `sesiones/2026-11-10-*` (LP5: lab 13 parcial — se retoma aquí —, lab 14 pendiente) |
 | 7 | jue 12/11/2026 | **LP6 Azure Managed Redis** (clase no asistida, confirmado) | **PENDIENTE** — objetivo: antes del jue 19/11 por la tarde — `sesiones/2026-11-17-sesion-07-recuperacion.md` |
-| 8 | mar 17/11/2026 | **LP7 Servicios backend** (Service Bus, Event Grid, Functions); clase no seguida en directo | **PENDIENTE** — se repite mié 18/11 o jue 19/11 por la mañana (reserva: sáb 21/11 por la mañana) — mismo plan |
+| 8 | mar 17/11/2026 | **LP7 Servicios backend** (Service Bus, Event Grid, Functions); clase no seguida en directo | **PENDIENTE** — preparado (notas + README de labs 18-20), sin ejecutar — mismo plan |
+| — | 19/11 a 26/11 | Clases intermedias: contenido no registrado (a confirmar) | El plan de recuperación de LP6/LP7 no se llegó a hacer; queda preparado para retomarlo |
+| 9 | mar 01/12/2026 | Corrección del knowledge check de LP8 + **LP9 Observabilidad** (labs 23 y 24: OpenTelemetry, KQL). Los labs de LP8 (21-22, supuestos) quedan pendientes | Hecha — labs 23 y 24 (sin la regla de alerta); knowledge check LP9 pendiente — `sesiones/2026-12-01-sesion-08-secretos-observabilidad.md` |
 
 - Las fechas de las sesiones 3 en adelante se deducen del patrón martes/jueves y de lo que adelantó el docente (Container Apps la siguiente clase, después AKS); **hay que confirmarlas**.
 - El número total de clases y el reparto por learning path pueden diferir de la previsión de 5 días: en las dos primeras sesiones solo se ha cubierto la presentación y el LP1.
