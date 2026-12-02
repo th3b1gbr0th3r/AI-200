@@ -45,7 +45,7 @@ Numeración de la plataforma confirmada por el planning: LP9 = labs 23-24, así 
 ### C. Cierre
 - [x] **C1. Inventario final:** lab 23 → suscripción vacía (verificado). Lab 24 → borrado lanzado; la plataforma retiró los permisos a los pocos segundos y solo dos lecturas sueltas dieron `grupos=0` → **no verificado del todo**. LP8 no se ejecutó (nada que purgar). `az group list -o table` sin grupos del curso; revisar Key Vault y App Configuration en soft-delete (`az keyvault list-deleted`, `az appconfig list-deleted`). Si caducan las credenciales, anotar «no verificado».
 - [x] **C2. Saneado:** los `.env` de LP9 **no se suben** (cadena de conexión de Application Insights y correo), ya están en `.gitignore`.
-- [ ] **C3. Registro:** actualizar esta sesión, `docs/aprendizajes.md` (`/aprender`) y el estado en `docs/00-plan/README.md`.
+- [x] **C3. Registro:** aprendizaje del día en [`docs/aprendizajes.md`](../docs/aprendizajes.md) («RBAC en Azure: el rol no es la asignación…»). actualizar esta sesión, `docs/aprendizajes.md` (`/aprender`) y el estado en `docs/00-plan/README.md`.
 
 ## Preguntas para el docente
 - **LP8:** respuestas del knowledge check (las de las notas son propuestas). ¿Entran en el examen los feature flags (salen en el PDF pero ningún lab los practica) y el CSI Secrets Store driver de AKS (no sale en el PDF)? ¿El usuario temporal puede purgar el vault y el store?
